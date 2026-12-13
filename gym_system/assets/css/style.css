@@ -1,0 +1,1563 @@
+/* ===== Gym Management System - custom styles ===== */
+
+:root {
+    --app-bg: #f4f6f9;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--app-bg);
+}
+
+/* ---- Staff dark mode (data-bs-theme="dark" on <html>, toggled in the navbar) ----
+   Bootstrap 5.3 recolours its own components; these cover the light colours used in our pages. */
+[data-bs-theme="dark"] {
+    --app-bg: #0f1216;
+    --bs-body-bg: #0f1216;
+    --bs-tertiary-bg: #1a1f26;
+}
+
+[data-bs-theme="dark"] .card {
+    --bs-card-bg: #161b22;
+    --bs-card-border-color: #262c36;
+}
+
+[data-bs-theme="dark"] .card-footer.bg-white {
+    background-color: var(--bs-card-bg) !important;      /* form footers use bg-white */
+    border-top-color: var(--bs-card-border-color);
+}
+
+[data-bs-theme="dark"] .table {
+    --bs-table-bg: transparent;
+}
+
+[data-bs-theme="dark"] .table-light {                     /* table headers */
+    --bs-table-bg: #1d232b;
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: #2b323c;
+}
+
+[data-bs-theme="dark"] .navbar.bg-dark {
+    background-color: #0a0d11 !important;
+    border-bottom: 1px solid #1f252d;
+}
+
+[data-bs-theme="dark"] .shadow-sm {
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.4) !important;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* ---- Login / setup pages ---- */
+.auth-page {
+    background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%);
+}
+
+.auth-page footer {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 1rem;
+}
+
+.auth-card-wide {
+    max-width: 640px;
+}
+
+/* ---- Login / register / password pages: split screen (includes/auth_layout.php) ---- */
+.display-font,
+.auth-headline {
+    font-family: 'Bebas Neue', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+    letter-spacing: 0.02em;
+    font-weight: 400;
+}
+
+.auth-split-page {
+    background-color: var(--bs-body-bg);
+}
+
+.auth-split-page footer {
+    display: none;                      /* the copyright line lives in the hero panel */
+}
+
+.auth-split {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.auth-hero {
+    color: #fff;
+    padding: 2.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* Brand pattern: ice-blue + aurora glows, fine diagonal stripes, dark base. Login hero + dashboard banner. */
+.auth-hero,
+.hero-pattern {
+    background:
+        radial-gradient(circle at 85% 12%, rgba(14, 165, 233, 0.35), transparent 45%),
+        radial-gradient(circle at 8% 92%, rgba(99, 102, 241, 0.28), transparent 40%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 28px),
+        linear-gradient(160deg, #081120 0%, #0b1628 55%, #0b2540 100%);
+}
+
+.auth-hero.has-photo {                  /* used automatically when assets/img/hero.jpg exists */
+    background:
+        linear-gradient(160deg, rgba(11, 18, 32, 0.9), rgba(11, 37, 64, 0.75)),
+        var(--hero-photo) center / cover;
+}
+
+.auth-brand {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-brand:hover {
+    color: #fff;
+}
+
+/* Brand mark (💪) next to the gym name: login pages and the top menu bar */
+.brand-icon {
+    font-size: 1.25em;
+    line-height: 1;
+    font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+.auth-brand .brand-icon {
+    font-size: 1.6rem;
+}
+
+.auth-headline {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.auth-headline span {
+    color: #7dd3fc;
+}
+
+.auth-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    font-size: 1.05rem;
+}
+
+.auth-features i {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-grid;
+    place-items: center;
+    margin-right: 0.75rem;
+    border-radius: 0.6rem;
+    color: #7dd3fc;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-hero-foot {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--bs-body-bg);
+    position: relative;
+}
+
+.auth-theme-toggle {                    /* light / dark switch, top-right of the form panel */
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+/* Login pages in dark mode: brighter teal links, light text on the Member / Staff switch,
+   and a grey (not near-black) Staff login button so it still stands out */
+[data-bs-theme="dark"] .auth-panel a:not(.btn) {
+    color: #7dd3fc;
+}
+
+[data-bs-theme="dark"] .btn-role {
+    --bs-btn-color: #d1d5db;
+    --bs-btn-border-color: #374151;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1f2937;
+    --bs-btn-hover-border-color: #374151;
+}
+
+[data-bs-theme="dark"] .btn-role-staff {
+    --bs-btn-active-bg: #4f46e5;
+    --bs-btn-active-border-color: #4f46e5;
+}
+
+[data-bs-theme="dark"] .auth-form:has(#role_admin:checked) .btn-login {
+    --bs-btn-bg: #4f46e5;
+    --bs-btn-border-color: #4f46e5;
+    --bs-btn-hover-bg: #6366f1;
+    --bs-btn-hover-border-color: #6366f1;
+    --bs-btn-active-bg: #4338ca;
+    --bs-btn-active-border-color: #4338ca;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-form.wide {
+    max-width: 640px;
+}
+
+.auth-panel a:not(.btn) {
+    color: #0369a1;
+}
+
+.auth-panel .form-control:focus,
+.auth-panel .form-select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.2);
+}
+
+/* Member / Staff switch: glacier blue for members, dark for staff - same colours as each side of the app */
+.btn-role {
+    --bs-btn-color: #374151;
+    --bs-btn-border-color: #d1d5db;
+    --bs-btn-hover-color: #111827;
+    --bs-btn-hover-bg: #f3f4f6;
+    --bs-btn-hover-border-color: #d1d5db;
+    --bs-btn-active-color: #fff;
+}
+
+.btn-role-member {
+    --bs-btn-active-bg: #0369a1;
+    --bs-btn-active-border-color: #0369a1;
+}
+
+.btn-role-staff {                      /* aurora indigo: matches the northern-lights glow */
+    --bs-btn-active-bg: #3730a3;
+    --bs-btn-active-border-color: #3730a3;
+}
+
+/* Text that follows the Member / Staff switch: subtitle, login button, sign-up line */
+.auth-form .when-staff {
+    display: none;
+}
+
+.auth-form:has(#role_admin:checked) .btn-login {
+    --bs-btn-bg: #3730a3;
+    --bs-btn-border-color: #3730a3;
+    --bs-btn-hover-bg: #312e81;
+    --bs-btn-hover-border-color: #312e81;
+    --bs-btn-active-bg: #1e1b4b;
+    --bs-btn-active-border-color: #1e1b4b;
+}
+
+.auth-form:has(#role_admin:checked) .when-member {
+    display: none;
+}
+
+.auth-form:has(#role_admin:checked) .when-staff {
+    display: inline;
+}
+
+/* Phones / small tablets: the panel becomes a short banner above the form */
+@media (max-width: 991.98px) {
+    .auth-split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .auth-hero {
+        padding: 1.25rem 1.25rem 1.5rem;
+        gap: 0.75rem;
+    }
+
+    .auth-headline {
+        font-size: 2.6rem;
+        margin-bottom: 0;
+    }
+
+    .auth-features,
+    .auth-hero-foot {
+        display: none;
+    }
+
+    .auth-panel {
+        align-items: flex-start;
+        padding: 2rem 1.25rem 3rem;
+    }
+}
+
+/* ---- Staff dashboard ---- */
+.dash-hero {
+    color: #fff;
+    border-radius: 1rem;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(17, 24, 39, 0.15);
+}
+
+.dash-title {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1;
+}
+
+.dash-card {
+    border-radius: 1rem;
+}
+
+/* Stat cards: each colour sets --c (icon / number) */
+.stat-blue   { --c: #2563eb; }
+.stat-teal   { --c: #0f766e; }
+.stat-purple { --c: #7c3aed; }
+.stat-amber  { --c: #d97706; }
+.stat-orange { --c: #ea580c; }
+.stat-red    { --c: #dc2626; }
+
+.stat-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(17, 24, 39, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.5rem rgba(17, 24, 39, 0.1);
+}
+
+.stat-card.stat-alert {
+    box-shadow: inset 0 3px 0 var(--c), 0 0.125rem 0.5rem rgba(17, 24, 39, 0.06);   /* coloured top edge when it needs action */
+}
+
+.stat-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.75rem;
+    font-size: 1.15rem;
+    color: var(--c);
+    background-color: color-mix(in srgb, var(--c) 12%, transparent);
+}
+
+.stat-number {
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--c);
+}
+
+.stat-note {
+    font-size: 0.75rem;
+}
+
+/* Reports: ranked horizontal bars (colour from a .stat-* class on .rb) */
+.rb {
+    margin-bottom: 0.95rem;
+}
+
+.rb:last-child {
+    margin-bottom: 0;
+}
+
+.rb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.rb-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    font-weight: 600;
+}
+
+.rb-rank {
+    flex: 0 0 1.5rem;
+    height: 1.5rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    color: var(--c);
+    background-color: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.rb-value {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
+}
+
+.rb-value strong {
+    color: var(--bs-emphasis-color);
+}
+
+.rb-track {
+    height: 0.6rem;
+    border-radius: 50rem;
+    background-color: var(--bs-tertiary-bg);
+    overflow: hidden;
+}
+
+.rb-fill {
+    height: 100%;
+    min-width: 0.6rem;
+    border-radius: 50rem;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, transparent), var(--c));
+}
+
+.report-tabs {
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+    --bs-nav-underline-link-active-color: var(--bs-link-color);
+}
+
+.report-tabs .nav-link {
+    padding-bottom: 0.6rem;
+}
+
+/* Equipment health: one bar split into operational / under maintenance / out of order */
+.health-bar {
+    display: flex;
+    height: 0.9rem;
+    border-radius: 50rem;
+    overflow: hidden;
+    gap: 3px;
+    background-color: var(--bs-tertiary-bg);
+}
+
+.health-dot {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+}
+
+/* ---- Monthly / yearly summary (report_summary.php) ---- */
+.report-head h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
+}
+
+.report-brand {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    letter-spacing: 0.06em;
+    color: var(--bs-secondary-color);
+}
+
+.report-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: 0.5rem;
+    border-radius: 0.5rem;
+    color: var(--c);
+    background-color: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+.report-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.report-label {
+    font-weight: 600;
+}
+
+.report-value {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--bs-emphasis-color);
+    white-space: nowrap;
+}
+
+.report-highlights li {
+    padding: 0.35rem 0;
+}
+
+/* Yearly: month-by-month column chart */
+.month-chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.4rem;
+    align-items: end;
+    height: 190px;
+}
+
+.month-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.month-bar {
+    width: 100%;
+    max-width: 42px;
+    border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+}
+
+.month-col.is-best .month-bar {
+    background: linear-gradient(180deg, #fcd34d, #f59e0b);
+}
+
+.month-amount {
+    font-size: 0.65rem;
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+}
+
+.month-name {
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 575.98px) {
+    .month-amount {
+        display: none;                  /* too narrow for 12 labels; the table below has the numbers */
+    }
+}
+
+/* Print / Save as PDF: report only, white paper, no menus or buttons (any theme) */
+@media print {
+    :root,
+    [data-bs-theme="dark"] {
+        --bs-body-bg: #fff;
+        --bs-body-color: #212529;
+        --bs-emphasis-color: #000;
+        --bs-secondary-color: #555;
+        --bs-tertiary-bg: #f3f4f6;
+        --bs-border-color-translucent: #ddd;
+        --app-bg: #fff;
+    }
+
+    body {
+        background: #fff !important;
+        color: #212529;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .navbar,
+    .m-tabbar,
+    footer,
+    .no-print,
+    .alert-dismissible {
+        display: none !important;
+    }
+
+    main.container {
+        max-width: none;
+        padding: 0 !important;
+    }
+
+    .card {
+        --bs-card-bg: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    /* Grid rows don't page-break cleanly: stack the cards as plain full-width blocks on paper */
+    .row:has(> [class*="col-"] > .report-block) {
+        display: block;
+    }
+
+    .row:has(> [class*="col-"] > .report-block) > [class*="col-"] {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .report-block {
+        break-inside: avoid;
+        height: auto !important;
+    }
+
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+}
+
+.report-periods .nav-link {
+    border-radius: 50rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+/* Today's classes timeline */
+.timeline-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+.timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.timeline-time {
+    flex: 0 0 3.5rem;
+    font-weight: 700;
+    color: var(--bs-emphasis-color);
+    border-left: 3px solid color-mix(in srgb, var(--bs-primary) 25%, transparent);
+    padding-left: 0.6rem;
+    line-height: 1.2;
+}
+
+.timeline-time span {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.timeline-item.is-live .timeline-time {
+    border-left-color: #198754;
+}
+
+.timeline-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-item.is-done {
+    opacity: 0.55;
+}
+
+/* Needs attention */
+.attention-icon {
+    color: var(--c);
+}
+
+.attention-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.4rem;
+    border-radius: 0.6rem;
+    border-left: 3px solid var(--c);
+    background-color: var(--bs-tertiary-bg);
+}
+
+/* Friendly "nothing here" block */
+.empty-state {
+    text-align: center;
+    color: var(--bs-secondary-color);
+    padding: 2rem 1rem;
+}
+
+.empty-state > i {
+    display: block;
+    font-size: 2.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--bs-tertiary-color);
+}
+
+/* Stat card numbers / icons: a little brighter on dark backgrounds */
+[data-bs-theme="dark"] .stat-blue   { --c: #60a5fa; }
+[data-bs-theme="dark"] .stat-teal   { --c: #2dd4bf; }
+[data-bs-theme="dark"] .stat-purple { --c: #a78bfa; }
+[data-bs-theme="dark"] .stat-amber  { --c: #fbbf24; }
+[data-bs-theme="dark"] .stat-orange { --c: #fb923c; }
+[data-bs-theme="dark"] .stat-red    { --c: #f87171; }
+
+/* ---- Member side: glacier-blue accent so it never looks like the staff side ---- */
+.member-nav {
+    background-color: #0369a1;
+}
+
+.member-card {
+    border-radius: 0.75rem;
+}
+
+.member-accent {
+    color: #0369a1;
+}
+
+.nav-pills .nav-link.member-pill {
+    background-color: #0369a1;
+}
+
+.btn-member {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #0369a1;
+    --bs-btn-border-color: #0369a1;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #075985;
+    --bs-btn-hover-border-color: #075985;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #0c4a6e;
+    --bs-btn-active-border-color: #0c4a6e;
+}
+
+/* ===== Member side: fitness-app look (glacier blue + frost, rounder, bolder) ===== */
+.member-area {
+    --app-bg: #eef4f9;
+    --m-teal: #0369a1;
+    --m-teal-dark: #0c4a6e;
+    --m-lime: #a5f3fc;
+    --m-lime-dark: #67e8f9;
+    /* Surfaces / text: swapped by member dark mode below */
+    --m-ink: #0c4a6e;                  /* headings, big numbers */
+    --m-muted: #6c757d;
+    --m-surface: #fff;                 /* ticket, pill buttons */
+    --m-soft: #f3f7fb;                 /* week days, stat boxes */
+    --m-soft-hover: #e2eef8;
+    --m-chip: #e6f0f9;                 /* date chips */
+    --m-chip-strong: #dbeefa;          /* countdown, icon circles */
+    --m-tabbar-bg: rgba(255, 255, 255, 0.96);
+}
+
+/* ---- Member dark mode (same switch as staff, saved separately) ---- */
+[data-bs-theme="dark"] .member-area {
+    --app-bg: #0a1220;
+    --m-ink: #bae6fd;
+    --m-muted: #94a3b8;
+    --m-surface: #111c2b;
+    --m-soft: #15233a;
+    --m-soft-hover: #1b2d48;
+    --m-chip: #172840;
+    --m-chip-strong: #1c3150;
+    --m-tabbar-bg: rgba(10, 18, 32, 0.95);
+    --bs-body-bg: #0a1220;
+    --bs-link-color: #7dd3fc;
+    --bs-link-color-rgb: 125, 211, 252;
+    --bs-link-hover-color: #bae6fd;
+    --bs-link-hover-color-rgb: 186, 230, 253;
+}
+
+[data-bs-theme="dark"] .member-area .card {
+    --bs-card-bg: #111c2b;
+    --bs-card-border-color: #1e2f47;
+}
+
+[data-bs-theme="dark"] .member-area .list-group {
+    --bs-list-group-bg: #111c2b;
+    --bs-list-group-border-color: #1e2f47;
+}
+
+[data-bs-theme="dark"] .member-area .member-nav {
+    background-color: #0c2d4a;
+}
+
+[data-bs-theme="dark"] .member-accent {
+    color: #7dd3fc;
+}
+
+[data-bs-theme="dark"] .m-card,
+[data-bs-theme="dark"] .m-ticket,
+[data-bs-theme="dark"] .m-pill {
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] .m-tab.active {
+    color: #7dd3fc;
+}
+
+[data-bs-theme="dark"] .m-tabbar {
+    box-shadow: 0 -0.25rem 1rem rgba(0, 0, 0, 0.5);
+    border-top: 1px solid #1e2f47;
+}
+
+.member-area .card {
+    border-radius: 1.25rem;
+}
+
+/* Every member page: sporty title, pill buttons */
+.member-area main h1.h3 {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--m-ink);
+}
+
+.member-area main .btn,
+.member-area main .nav-pills .nav-link {
+    border-radius: 50rem;
+}
+
+/* Bootstrap "primary" (staff blue) becomes member glacier blue everywhere on the member side */
+.member-area {
+    --bs-primary: #0369a1;
+    --bs-primary-rgb: 3, 105, 161;
+    --bs-link-color: #0369a1;
+    --bs-link-color-rgb: 3, 105, 161;
+    --bs-link-hover-color: #0c4a6e;
+    --bs-link-hover-color-rgb: 12, 74, 110;
+}
+
+.member-area .btn-primary {
+    --bs-btn-bg: #0369a1;
+    --bs-btn-border-color: #0369a1;
+    --bs-btn-hover-bg: #075985;
+    --bs-btn-hover-border-color: #075985;
+    --bs-btn-active-bg: #0c4a6e;
+    --bs-btn-active-border-color: #0c4a6e;
+}
+
+.member-area .form-control:focus,
+.member-area .form-select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.2);
+}
+
+/* Day picker on the Classes page stays visible while scrolling */
+.m-sticky-days {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-top: 0.5rem;
+    margin-top: -0.5rem;
+    background-color: color-mix(in srgb, var(--app-bg) 35%, transparent);   /* frosted glass */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.m-greeting {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1;
+    color: var(--m-ink);
+}
+
+.m-section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--m-muted);
+}
+
+.m-card {
+    border: 0;
+    box-shadow: 0 0.25rem 1rem rgba(3, 105, 161, 0.08);
+}
+
+.m-alert {
+    border: 0;
+    border-radius: 1rem;
+}
+
+/* Frost button (.btn-lime; dark text: frost is too light for white text) */
+.btn-lime {
+    --bs-btn-color: #083344;
+    --bs-btn-bg: var(--m-lime);
+    --bs-btn-border-color: var(--m-lime);
+    --bs-btn-hover-color: #083344;
+    --bs-btn-hover-bg: var(--m-lime-dark);
+    --bs-btn-hover-border-color: var(--m-lime-dark);
+    --bs-btn-active-color: #083344;
+    --bs-btn-active-bg: #22d3ee;
+    --bs-btn-active-border-color: #22d3ee;
+    font-weight: 600;
+}
+
+/* Soft pill buttons for secondary actions */
+.m-pill {
+    --bs-btn-color: var(--m-ink);
+    --bs-btn-bg: var(--m-surface);
+    --bs-btn-border-color: var(--m-surface);
+    --bs-btn-hover-color: var(--m-ink);
+    --bs-btn-hover-bg: var(--m-chip);
+    --bs-btn-hover-border-color: var(--m-chip);
+    --bs-btn-active-bg: var(--m-chip-strong);
+    border-radius: 50rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(3, 105, 161, 0.08);
+}
+
+/* Membership pass: a digital gym card */
+.m-pass {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 22px),
+        linear-gradient(135deg, var(--m-teal) 0%, var(--m-teal-dark) 100%);
+    box-shadow: 0 0.75rem 1.5rem rgba(3, 105, 161, 0.25);
+    --ring: var(--m-lime);
+}
+
+.m-pass::after {                         /* soft glow in the corner */
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(165, 243, 252, 0.35), transparent 70%);
+}
+
+.m-pass-expiring {
+    --ring: #fbbf24;
+}
+
+.m-pass-expired {
+    background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+    box-shadow: 0 0.75rem 1.5rem rgba(127, 29, 29, 0.25);
+}
+
+.m-pass-none {
+    background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+    box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.2);
+}
+
+.m-pass-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.m-pass-plan {
+    font-size: 2rem;
+    line-height: 1.05;
+}
+
+.m-ring {
+    width: 108px;
+    height: 108px;
+}
+
+/* Live countdown tiles on the pass card (days / hrs / min / sec) */
+.m-live {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+}
+
+.m-live > div {
+    min-width: 2.9rem;
+    padding: 0.3rem 0.45rem 0.25rem;
+    text-align: center;
+    border-radius: 0.6rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m-live b {
+    display: block;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;     /* digits don't jiggle as they change */
+}
+
+.m-live span {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.m-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 8;
+}
+
+.m-ring-fill {
+    fill: none;
+    stroke: var(--ring);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.8s ease;
+}
+
+.m-ring-number {
+    fill: #fff;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 30px;
+    text-anchor: middle;
+}
+
+.m-ring-label {
+    fill: rgba(255, 255, 255, 0.75);
+    font-size: 9px;
+    text-anchor: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.m-ring-empty {
+    width: 84px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 255, 255, 0.35);
+}
+
+/* This-week strip */
+.m-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.35rem;
+}
+
+.m-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0;
+    border-radius: 0.9rem;
+    color: inherit;
+    text-decoration: none;
+    background-color: var(--m-soft);
+}
+
+a.m-day:hover {
+    background-color: var(--m-soft-hover);
+}
+
+.m-day-name {
+    font-size: 0.7rem;
+    color: var(--m-muted);
+}
+
+.m-day-num {
+    font-weight: 700;
+}
+
+.m-day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.m-day.is-booked .m-day-dot {
+    background-color: var(--m-teal);
+}
+
+.m-day.is-attended .m-day-dot {
+    background-color: var(--m-lime-dark);
+    box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.3);
+}
+
+.m-day.is-today {
+    color: #fff;
+    background-color: var(--m-teal);
+}
+
+.m-day.is-today .m-day-name {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.m-day.is-today.is-booked .m-day-dot {
+    background-color: var(--m-lime);
+}
+
+.m-day.is-past {
+    opacity: 0.55;
+}
+
+.m-stat {
+    border-radius: 0.9rem;
+    padding: 0.5rem 0.25rem;
+    background-color: var(--m-soft);
+}
+
+.m-stat-num {
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--m-ink);
+}
+
+.m-stat-label {
+    font-size: 0.7rem;
+    color: var(--m-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Next class "ticket": date stub + perforated edge */
+.m-ticket {
+    display: flex;
+    border-radius: 1.25rem;
+    background-color: var(--m-surface);
+    box-shadow: 0 0.25rem 1rem rgba(3, 105, 161, 0.08);
+}
+
+.m-ticket-stub {
+    flex: 0 0 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.5rem;
+    color: #083344;
+    border-radius: 1.25rem 0 0 1.25rem;
+    background-color: var(--m-lime);
+    border-right: 2px dashed rgba(8, 51, 68, 0.25);
+}
+
+.m-ticket-month,
+.m-ticket-dow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.m-ticket-day {
+    font-size: 2.75rem;
+    line-height: 1;
+}
+
+.m-ticket-body {
+    flex: 1;
+    min-width: 0;
+    padding: 1.25rem 1.5rem;
+}
+
+.m-countdown {
+    color: var(--m-ink);
+    background-color: var(--m-chip-strong);
+    font-weight: 600;
+    padding: 0.5em 0.85em;
+}
+
+.m-empty-icon {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    border-radius: 50%;
+    color: var(--m-teal);
+    background-color: var(--m-chip-strong);
+}
+
+.m-mini-date {
+    flex: 0 0 3rem;
+    text-align: center;
+    line-height: 1.1;
+    padding: 0.35rem 0;
+    border-radius: 0.75rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--m-ink);
+    background-color: var(--m-chip);
+}
+
+.m-mini-date strong {
+    display: block;
+    font-size: 1.15rem;
+}
+
+/* Bottom tab bar (phones / tablets) */
+.m-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
+    background-color: var(--m-tabbar-bg);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -0.25rem 1rem rgba(15, 23, 42, 0.08);
+}
+
+.m-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.3rem 0;
+    font-size: 0.7rem;
+    color: var(--m-muted);
+    text-decoration: none;
+}
+
+.m-tab i {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.m-tab.active {
+    color: var(--m-teal);
+    font-weight: 600;
+}
+
+@media (max-width: 1199.98px) {
+    .member-area main {
+        padding-bottom: 5.5rem !important;     /* room for the tab bar */
+    }
+
+    .member-area footer {
+        padding-bottom: 5rem !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .m-ticket-stub {
+        flex-basis: 70px;
+    }
+
+    .m-ticket-body {
+        padding: 1rem;
+    }
+
+    .m-ring {
+        width: 92px;
+        height: 92px;
+    }
+
+    .m-live > div {                     /* 4 tiles still fit beside the ring on small phones */
+        min-width: 2.4rem;
+        padding: 0.25rem 0.3rem 0.2rem;
+    }
+
+    .m-live b {
+        font-size: 1.15rem;
+    }
+}
+
+/* ===== Frost (light) / Polar Night (dark) switch ===== */
+/* Polar Night: faint northern lights at the top of the page */
+[data-bs-theme="dark"] {
+    --aurora:
+        radial-gradient(ellipse 70% 50% at 15% -10%, rgba(45, 212, 191, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 85% -10%, rgba(99, 102, 241, 0.2), transparent 70%);
+}
+
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] .auth-panel {
+    background-image: var(--aurora);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Frost: soft ice-blue light in the corners (centre stays clean for content) */
+:root:not([data-bs-theme="dark"]) body,
+:root:not([data-bs-theme="dark"]) .auth-panel {
+    background-image:
+        radial-gradient(ellipse 60% 45% at 100% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 0% 100%, rgba(103, 232, 249, 0.16), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Login form side: faint dot grid near the edges, fading out before the form.
+   Frost = icy blue dots, Polar Night = tiny "stars". */
+.auth-panel {
+    --dot: rgba(3, 105, 161, 0.16);
+}
+
+[data-bs-theme="dark"] .auth-panel {
+    --dot: rgba(255, 255, 255, 0.09);
+}
+
+.auth-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at center, transparent 35%, #000 90%);
+    mask-image: radial-gradient(ellipse 70% 60% at center, transparent 35%, #000 90%);
+}
+
+.auth-form {
+    position: relative;                 /* above the dots */
+}
+
+.auth-theme-toggle {
+    z-index: 2;
+}
+
+/* Colours fade for a moment when switching (class added by app.js for ~0.45s) */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, fill 0.4s ease !important;
+}
+
+[data-theme-toggle] i {
+    display: inline-block;
+}
+
+.theme-spin {
+    animation: theme-spin 0.5s ease;
+}
+
+@keyframes theme-spin {
+    from { transform: rotate(-180deg) scale(0.5); opacity: 0; }
+    to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-spin { animation: none; }
+    .theme-fade, .theme-fade * { transition: none !important; }
+}
+
+/* ===== Menu bar: icy glow line along the bottom + a faint glow behind the logo ===== */
+.navbar {
+    position: relative;
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, #38bdf8 30%, #a5f3fc 50%, #38bdf8 70%, transparent 100%);
+    opacity: 0.75;
+}
+
+.navbar.bg-dark {
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.14), transparent 45%);
+}
+
+/* ===== Brand: gym name in the headline font (menu bar + login pages) ===== */
+.navbar-brand,
+.auth-brand {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400 !important;
+    font-size: 1.65rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+}
+
+/* Gym name: frost gradient (white -> ice blue), like "EVERY SESSION." on the login page */
+.brand-name {
+    background: linear-gradient(90deg, #f0f9ff 0%, #bae6fd 55%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.member-nav .brand-name {               /* lighter frost so it stays readable on the blue member bar */
+    background-image: linear-gradient(90deg, #ffffff 0%, #e0f2fe 55%, #bae6fd 100%);
+}
+
+.navbar-brand .brand-icon,
+.auth-brand .brand-icon {
+    font-size: 1.35rem;
+    vertical-align: -0.1em;
+}
+
+/* ===== Staff pages: modern look for every list / table page (body.staff-area) ===== */
+.staff-area {
+    --bs-primary: #0284c7;              /* glacier blue instead of Bootstrap blue */
+    --bs-primary-rgb: 2, 132, 199;
+    --bs-link-color: #0284c7;
+    --bs-link-color-rgb: 2, 132, 199;
+    --bs-link-hover-color: #075985;
+    --bs-link-hover-color-rgb: 7, 89, 133;
+    --hairline: rgba(15, 23, 42, 0.06);
+}
+
+[data-bs-theme="dark"] .staff-area {
+    --bs-link-color: #38bdf8;
+    --bs-link-color-rgb: 56, 189, 248;
+    --bs-link-hover-color: #7dd3fc;
+    --bs-link-hover-color-rgb: 125, 211, 252;
+    --hairline: rgba(255, 255, 255, 0.06);
+}
+
+.staff-area .progress {
+    --bs-progress-bar-bg: #0284c7;
+}
+
+.staff-area .nav-pills {
+    --bs-nav-pills-link-active-bg: #0284c7;
+}
+
+/* Desktop (1200px+): text-only menu links so every link + name + Logout fits on one line
+   (the manager has 9 links). The ☰ menu on phones / tablets keeps its icons. */
+@media (min-width: 1200px) {
+    .navbar-nav .nav-link i {
+        display: none;
+    }
+}
+
+.staff-area main {
+    --bs-border-radius: 0.65rem;       /* rounder inputs, buttons, input groups */
+    --bs-border-radius-sm: 0.5rem;
+}
+
+.staff-area .btn-primary {
+    --bs-btn-bg: #0284c7;
+    --bs-btn-border-color: #0284c7;
+    --bs-btn-hover-bg: #0369a1;
+    --bs-btn-hover-border-color: #0369a1;
+    --bs-btn-active-bg: #075985;
+    --bs-btn-active-border-color: #075985;
+    --bs-btn-disabled-bg: #0284c7;
+    --bs-btn-disabled-border-color: #0284c7;
+}
+
+.staff-area .btn-outline-primary {
+    --bs-btn-color: var(--bs-link-color);
+    --bs-btn-border-color: #0284c7;
+    --bs-btn-hover-bg: #0284c7;
+    --bs-btn-hover-border-color: #0284c7;
+    --bs-btn-active-bg: #0369a1;
+    --bs-btn-active-border-color: #0369a1;
+}
+
+.staff-area .form-control:focus,
+.staff-area .form-select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 0.25rem rgba(2, 132, 199, 0.2);
+}
+
+/* Page titles: same sporty headline font as the dashboard */
+.staff-area main h1.h3 {
+    font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+/* Cards: rounder, hairline edge + soft floating shadow */
+.staff-area main .card.shadow-sm {
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1px var(--hairline), 0 6px 20px -8px rgba(15, 23, 42, 0.15) !important;
+}
+
+.staff-area main .card:has(> .table-responsive) {
+    overflow: hidden;                   /* table corners follow the card's rounded corners */
+}
+
+/* Tables: quiet uppercase headers, roomy rows, soft blue hover */
+.staff-area .table {
+    --bs-table-hover-bg: color-mix(in srgb, var(--bs-primary) 6%, transparent);
+    --bs-table-border-color: var(--bs-border-color-translucent);
+}
+
+.staff-area .table-light {
+    --bs-table-bg: var(--bs-tertiary-bg);
+}
+
+.staff-area .table > thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+    color: var(--bs-secondary-color);
+    padding: 0.8rem 1rem;
+}
+
+.staff-area .table > tbody > tr > td {
+    padding: 0.85rem 1rem;
+}
+
+.staff-area .table > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+
+/* Status badges become soft pills (staff + member pages); in tables they get a coloured dot */
+:is(.staff-area, .member-area) main .badge[class*="text-bg-"] {
+    font-weight: 600;
+    padding: 0.42em 0.75em;
+    border-radius: 50rem;
+}
+
+.staff-area td .badge[class*="text-bg-"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.staff-area td .badge[class*="text-bg-"]::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+:is(.staff-area, .member-area) main .badge.text-bg-primary   { color: var(--bs-primary-text-emphasis) !important;   background-color: var(--bs-primary-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-success   { color: var(--bs-success-text-emphasis) !important;   background-color: var(--bs-success-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-danger    { color: var(--bs-danger-text-emphasis) !important;    background-color: var(--bs-danger-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-warning   { color: var(--bs-warning-text-emphasis) !important;   background-color: var(--bs-warning-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-info      { color: var(--bs-info-text-emphasis) !important;      background-color: var(--bs-info-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-secondary { color: var(--bs-secondary-text-emphasis) !important; background-color: var(--bs-secondary-bg-subtle) !important; }
+:is(.staff-area, .member-area) main .badge.text-bg-dark      { color: var(--bs-emphasis-color) !important;          background-color: var(--bs-tertiary-bg) !important; }
+
+/* Row action buttons: soft "ghost" chips instead of outlined boxes; colour fills in on hover */
+.staff-area td .btn-sm[class*="btn-outline-"] {
+    --bs-btn-bg: var(--bs-tertiary-bg);
+    --bs-btn-border-color: transparent;
+    font-weight: 500;
+}
+
